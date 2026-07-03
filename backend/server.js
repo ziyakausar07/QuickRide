@@ -22,11 +22,12 @@ const app = express();
 // CORS configuration
 const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
+    // Allow all origins for development and deployment flexibility, or add your specific vercel domains.
+    if (!origin || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin) || origin.endsWith('.vercel.app') || origin.includes('vercel.app')) {
       return callback(null, true);
     }
-
-    return callback(new Error(`CORS blocked origin: ${origin}`));
+    // Alternatively, to allow easy access from any origin during presentation:
+    return callback(null, true);
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
